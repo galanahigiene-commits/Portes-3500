@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12243a"><meta name="description" content="Gestión de oportunidades de transporte para camión de 3.500 kg.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Portes 3.500</title>
+<style>
+:root{color-scheme:light;--bg:#f2f5f8;--card:#fff;--ink:#172538;--muted:#64748b;--line:#dce3eb;--blue:#174a78;--blue2:#23699e;--green:#147d54;--red:#b54747}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:#12243a;color:white;padding:18px 16px 14px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
+header h1{font-size:21px;margin:0}header p{margin:4px 0 0;color:#c5d3e2;font-size:12px}
+main{max-width:760px;margin:auto;padding:14px 12px 90px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px}.stat small,.muted{color:var(--muted)}
+.stat strong{display:block;font-size:21px;margin-top:3px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;background:white;color:var(--muted);padding:11px 3px 9px;font-size:11px}nav button.active{color:var(--blue);font-weight:700}
+nav span{display:block;font-size:19px;margin-bottom:2px}
+.page{display:none}.page.active{display:block}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+button,.button{border:0;border-radius:10px;padding:11px 13px;background:var(--blue);color:white;font-weight:650;font-size:14px;cursor:pointer}
+button.secondary{background:#e8eef5;color:var(--blue)}button.danger{background:#fae9e9;color:var(--red)}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font:inherit}
+label{display:block;color:var(--muted);font-size:12px;margin:8px 0 5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.filters{display:grid;grid-template-columns:1fr 120px;gap:8px;margin:12px 0}
+.offer{background:white;border:1px solid var(--line);border-radius:13px;padding:13px;margin:9px 0}
+.badge{font-size:11px;border-radius:20px;padding:4px 8px;background:#edf2f7;color:#40566e}
+.price{font-size:19px;font-weight:750}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.note{font-size:12px;color:var(--muted);line-height:1.45}.result{background:#eaf3fa;border-radius:12px;padding:13px;margin-top:12px}
+.big{font-size:26px;font-weight:800}.route{padding:12px 0;border-bottom:1px solid var(--line)}
+dialog{border:0;border-radius:16px;padding:18px;width:min(94vw,560px);max-height:90vh;overflow:auto;box-shadow:0 15px 50px #0004}
+dialog::backdrop{background:#10203088}.form-actions{display:flex;gap:8px;margin-top:15px}.form-actions>*{flex:1}
+a{color:var(--blue)}.empty{text-align:center;padding:24px;color:var(--muted)}
+@media(min-width:650px){main{padding-top:20px}.stats{gap:12px}}
+</style>
+</head>
+<body>
+<header><div class="row"><div><h1>🚚 Portes 3.500</h1><p>Observatorio de cargas · Base: Igualada</p></div><span class="badge" style="background:#29435d;color:#fff">V1 ANDROID</span></div></header>
+<main>
+<section class="stats">
+ <div class="stat"><small>Oportunidades</small><strong id="total">0</strong></div>
+ <div class="stat"><small>Favoritas</small><strong id="favtotal">0</strong></div>
+ <div class="stat"><small>En seguimiento</small><strong id="watchtotal">0</strong></div>
+</section>
+<section id="page-offers" class="page active">
+ <div class="row"><h2>Ofertas</h2><button id="newOffer">＋ Añadir</button></div>
+ <div class="filters"><input id="query" placeholder="Empresa, origen o destino"><select id="typeFilter"><option value="all">Todas</option><option value="regular">Regulares</option><option value="single">Puntuales</option></select></div>
+ <div class="note">Solo ofertas que tú importes o registres. La app no contacta con empresas ni contrata cargas.</div>
+ <div id="offers"></div>
+ <div class="card"><b>Importar oportunidades del agente</b><p class="note">Cuando tengas un archivo JSON con ofertas, impórtalo aquí. También puedes registrar cada oportunidad manualmente.</p><input id="importFile" type="file" accept=".json,application/json"><div class="actions"><button class="secondary" id="exportData">Exportar mis datos</button><button class="secondary" id="clearData">Borrar datos</button></div></div>
+</section>
+<section id="page-routes" class="page">
+ <h2>Rutas y retornos</h2><div class="card"><b>Base operativa</b><p>Igualada, Barcelona, Cataluña</p><p class="note">Selecciona una oferta para abrir el trayecto en Google Maps. Comprueba los kilómetros de ida, acceso a carga y retorno vacío.</p></div>
+ <div id="routes"></div>
+</section>
+<section id="page-calc" class="page">
+ <h2>Calculadora de rentabilidad</h2><div class="card">
+ <div class="grid"><div><label>Precio del porte (€)</label><input id="price" type="number" min="0" step=".01" value="180"></div><div><label>Kilómetros totales</label><input id="km" type="number" min="0" value="120"></div>
+ <div><label>Consumo (L/100 km)</label><input id="cons" type="number" min="0" step=".1" value="11"></div><div><label>Gasóleo (€/L)</label><input id="fuel" type="number" min="0" step=".01" value="1.55"></div>
+ <div><label>Peajes (€)</label><input id="tolls" type="number" min="0" step=".01" value="0"></div><div><label>Otros costes (€)</label><input id="other" type="number" min="0" step=".01" value="15"></div>
+ <div><label>Mantenimiento/neumáticos por km (€)</label><input id="wear" type="number" min="0" step=".01" value=".12"></div><div><label>Coste fijo asignado (€)</label><input id="fixed" type="number" min="0" step=".01" value="0"></div></div>
+ <button style="width:100%;margin-top:14px" id="doCalc">Calcular</button>
+ <div class="result"><div class="note">Resultado estimado antes de impuestos y costes no incluidos</div><div class="big" id="net">144,54 €</div><div id="perkm" class="note"></div><hr style="border:0;border-top:1px solid #cbd9e6"><div class="row"><span>Combustible</span><b id="fuelcost">20,46 €</b></div><div class="row"><span>Otros costes calculados</span><b id="allcost">35,46 €</b></div></div>
+ <p class="note">Añade seguros, cuota de autónomo, amortización, tiempo de carga/espera, gestoría e impuestos. No confundas MMA 3.500 kg con carga útil: verifica la ficha técnica.</p></div>
+</section>
+<section id="page-saved" class="page"><h2>Seguimiento</h2><div class="row"><span class="muted">Favoritas y oportunidades en observación</span><button class="secondary" id="showAll">Ver todas</button></div><div id="saved"></div></section>
+</main>
+<nav>
+<button class="active" data-page="offers"><span>📦</span>Ofertas</button><button data-page="routes"><span>🗺️</span>Rutas</button><button data-page="calc"><span>🧮</span>Rentabilidad</button><button data-page="saved"><span>☆</span>Seguimiento</button>
+</nav>
+<dialog id="offerDialog"><form id="offerForm"><h3 id="dialogTitle">Nueva oportunidad</h3><input type="hidden" id="editId">
+<div class="grid"><div><label>Empresa / fuente</label><input id="company" required></div><div><label>Tipo de porte</label><select id="kind"><option value="single">Puntual</option><option value="regular">Colaboración regular</option></select></div>
+<div><label>Origen</label><input id="origin" required></div><div><label>Destino</label><input id="destination" required></div>
+<div><label>Precio (€)</label><input id="offerPrice" type="number" min="0" step=".01"></div><div><label>Km totales estimados</label><input id="offerKm" type="number" min="0"></div>
+<div><label>Palets</label><input id="pallets" type="number" min="0"></div><div><label>Peso (kg)</label><input id="weight" type="number" min="0"></div>
+<div><label>Fecha / referencia</label><input id="date"></div><div><label>Estado</label><select id="status"><option>Por revisar</option><option>Interesante</option><option>Descartada</option><option>Contactar yo</option></select></div></div>
+<label>Enlace de publicación</label><input id="url" type="url" placeholder="https://..."><label>Notas</label><input id="notes" placeholder="Pago, esperas, retorno, requisitos…">
+<div class="form-actions"><button type="submit">Guardar</button><button type="button" class="secondary" id="closeDialog">Cancelar</button></div></form></dialog>
+<script>
+const $=id=>document.getElementById(id), euro=n=>Number(n||0).toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+let data=JSON.parse(localStorage.getItem('portes3500')||'[]');
+let favourites=new Set(JSON.parse(localStorage.getItem('portes3500fav')||'[]'));
+let watching=new Set(JSON.parse(localStorage.getItem('portes3500watch')||'[]'));
+function persist(){localStorage.setItem('portes3500',JSON.stringify(data));localStorage.setItem('portes3500fav',JSON.stringify([...favourites]));localStorage.setItem('portes3500watch',JSON.stringify([...watching]));render()}
+function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ $('total').textContent=data.length;$('favtotal').textContent=favourites.size;$('watchtotal').textContent=watching.size;
+ const q=$('query').value.toLowerCase(),f=$('typeFilter').value;
+ const filtered=data.filter(x=>(f==='all'||x.kind===f)&&[x.company,x.origin,x.destination].join(' ').toLowerCase().includes(q));
+ $('offers').innerHTML=filtered.length?filtered.map(card).join(''):'<div class="empty">Todavía no hay ofertas. Añade una o importa un archivo JSON.</div>';
+ $('saved').innerHTML=data.filter(x=>favourites.has(x.id)||watching.has(x.id)).map(card).join('')||'<div class="empty">No tienes oportunidades guardadas.</div>';
+ $('routes').innerHTML=data.length?data.map(x=>`<div class="route"><b>${esc(x.origin)} → ${esc(x.destination)}</b><p class="note">${esc(x.company)} · ${x.km||'Km sin indicar'} km estimados · ${x.price?euro(x.price):'Sin precio'}</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(x.origin)}&destination=${encodeURIComponent(x.destination)}&travelmode=driving">Abrir ruta en Google Maps ↗</a></div>`).join(''):'<div class="empty">Añade oportunidades para ver sus rutas.</div>';
+}
+function card(x){return `<article class="offer"><div class="row"><b>${esc(x.company)}</b><span class="badge">${x.kind==='regular'?'Regular':'Puntual'}</span></div><h3 style="margin:9px 0 5px">${esc(x.origin)} → ${esc(x.destination)}</h3><div class="note">${x.pallets||'—'} palets · ${x.weight?x.weight+' kg':'Peso sin indicar'} · ${x.km||'—'} km</div><div class="row" style="margin-top:9px"><span class="price">${x.price?euro(x.price):'Precio no publicado'}</span><span class="badge">${esc(x.status||'Por revisar')}</span></div><div class="note">${esc(x.date||'Fecha no indicada')} ${x.notes?'· '+esc(x.notes):''}</div><div class="actions"><button class="secondary" onclick="toggleFav('${x.id}')">${favourites.has(x.id)?'★ Favorita':'☆ Favorita'}</button><button class="secondary" onclick="toggleWatch('${x.id}')">${watching.has(x.id)?'✓ En seguimiento':'＋ Seguimiento'}</button><button class="secondary" onclick="editOffer('${x.id}')">Editar</button><button class="secondary" onclick="calcOffer('${x.id}')">Calcular</button>${x.url?`<a class="button" target="_blank" rel="noopener" href="${esc(x.url)}">Ver fuente ↗</a>`:''}<button class="danger" onclick="deleteOffer('${x.id}')">Eliminar</button></div></article>`}
+window.toggleFav=id=>{favourites.has(id)?favourites.delete(id):favourites.add(id);persist()};
+window.toggleWatch=id=>{watching.has(id)?watching.delete(id):watching.add(id);persist()};
+window.deleteOffer=id=>{if(confirm('¿Eliminar esta oportunidad?')){data=data.filter(x=>x.id!==id);favourites.delete(id);watching.delete(id);persist()}};
+window.editOffer=id=>{const x=data.find(y=>y.id===id);if(!x)return;fill(x);$('offerDialog').showModal()};
+window.calcOffer=id=>{const x=data.find(y=>y.id===id);if(!x)return; $('price').value=x.price||0;$('km').value=x.km||0;document.querySelector('[data-page="calc"]').click();calculate()};
+function fill(x={}){const map={editId:'id',company:'company',kind:'kind',origin:'origin',destination:'destination',offerPrice:'price',offerKm:'km',pallets:'pallets',weight:'weight',date:'date',status:'status',url:'url',notes:'notes'};for(const [el,key] of Object.entries(map))$(el).value=x[key]??(el==='kind'?'single':el==='status'?'Por revisar':'');$('dialogTitle').textContent=x.id?'Editar oportunidad':'Nueva oportunidad'}
+$('newOffer').onclick=()=>{fill();$('offerDialog').showModal()};$('closeDialog').onclick=()=>$('offerDialog').close();
+$('offerForm').onsubmit=e=>{e.preventDefault();const id=$('editId').value||crypto.randomUUID();const x={id,company:$('company').value,kind:$('kind').value,origin:$('origin').value,destination:$('destination').value,price:+$('offerPrice').value,km:+$('offerKm').value,pallets:+$('pallets').value,weight:+$('weight').value,date:$('date').value,status:$('status').value,url:$('url').value,notes:$('notes').value};const i=data.findIndex(y=>y.id===id);if(i>=0)data[i]=x;else data.unshift(x);$('offerDialog').close();persist()};
+function calculate(){const p=+$('price').value||0,k=+$('km').value||0,cons=+$('cons').value||0,f=+$('fuel').value||0,t=+$('tolls').value||0,o=+$('other').value||0,w=+$('wear').value||0,fix=+$('fixed').value||0;const fc=k*cons/100*f,cost=fc+t+o+k*w+fix,margin=p-cost;$('fuelcost').textContent=euro(fc);$('allcost').textContent=euro(cost);$('net').textContent=euro(margin);$('perkm').textContent=(k?(margin/k).toFixed(2).replace('.',','):'—')+' €/km de margen estimado'}
+$('doCalc').onclick=calculate;
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+b.dataset.page))});
+$('query').oninput=render;$('typeFilter').onchange=render;$('showAll').onclick=()=>{favourites.clear();watching.clear();persist()};
+$('exportData').onclick=()=>{const blob=new Blob([JSON.stringify({offers:data,favourites:[...favourites],watching:[...watching]},null,2)],{type:'application/json'});download(blob,'portes3500-datos.json')};
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+$('importFile').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const obj=JSON.parse(await file.text());
+  const arr=Array.isArray(obj)?obj:obj.offers;
+  if(!Array.isArray(arr))throw Error('Formato inválido: se esperaba un array de ofertas o {offers:[...]}');
+  const normalize=v=>String(v??'').trim().toLocaleLowerCase('es');
+  const key=x=>[x.company,x.origin,x.destination,x.url].map(normalize).join('|');
+  let added=0,updated=0,skipped=0;
+  const idMap=new Map();
+  arr.forEach(raw=>{
+   if(!raw||!raw.company||!raw.origin||!raw.destination){skipped++;return;}
+   const incoming={...raw};
+   const incomingId=incoming.id?String(incoming.id):'';
+   const match=data.find(existing=>key(existing)===key(incoming));
+   if(match){
+    const keepId=match.id;
+    Object.assign(match,incoming,{id:keepId,kind:incoming.kind==='regular'?'regular':'single',status:incoming.status||match.status||'Por revisar'});
+    if(incomingId)idMap.set(incomingId,keepId);
+    updated++;
+   }else{
+    const newId=incomingId&&!data.some(existing=>String(existing.id)===incomingId)?incomingId:crypto.randomUUID();
+    data.unshift({...incoming,id:newId,kind:incoming.kind==='regular'?'regular':'single',status:incoming.status||'Por revisar'});
+    if(incomingId)idMap.set(incomingId,newId);
+    added++;
+   }
+  });
+  if(obj&&!Array.isArray(obj)){
+   if(Array.isArray(obj.favourites))obj.favourites.forEach(id=>{const mapped=idMap.get(String(id));if(mapped)favourites.add(mapped)});
+   if(Array.isArray(obj.watching))obj.watching.forEach(id=>{const mapped=idMap.get(String(id));if(mapped)watching.add(mapped)});
+  }
+  persist();
+  alert(`Importación terminada. Nuevas: ${added}. Actualizadas: ${updated}. Omitidas por datos incompletos: ${skipped}. No se han borrado ofertas existentes.`);
+ }catch(err){alert('No se pudo importar: '+err.message)}
+ e.target.value='';
+};
+$('clearData').onclick=()=>{if(confirm('¿Borrar todas las ofertas, favoritas y seguimientos de este dispositivo?')){data=[];favourites.clear();watching.clear();persist()}};
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+render();calculate();
+</script>
+</body></html>
