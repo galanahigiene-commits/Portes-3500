@@ -2,11 +2,9 @@
   "name": "Portes 3.500",
   "short_name": "Portes 3500",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
   "background_color": "#f2f5f8",
   "theme_color": "#12243a",
-  "description": "Gestión de oportunidades de transporte para camión de 3.500 kg.",
   "icons": [
     {
       "src": "icon.svg",

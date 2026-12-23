@@ -1,28 +1,16 @@
-# Portes 3.500 — Android PWA (V1)
+# Portes 3.500 — Android PWA (V2)
 
-Aplicación web progresiva instalable en Android. Incluye:
-- Registro y edición de ofertas.
-- Favoritos y seguimiento.
-- Filtros por tipo y búsqueda.
-- Rutas que abren Google Maps.
-- Calculadora de margen estimado.
-- Importación/exportación JSON.
-- Almacenamiento local en el dispositivo y caché básica offline.
+Aplicación web progresiva instalable en Android. Incluye ofertas, rutas, calculadora de rentabilidad, seguimiento y una nueva sección independiente de **Posibles clientes**.
 
-## Instalar en Android
-1. Publica el contenido de esta carpeta en un alojamiento HTTPS (por ejemplo, GitHub Pages o Netlify).
-2. Abre la dirección HTTPS en Chrome para Android.
-3. Menú ⋮ → "Instalar aplicación" o "Añadir a pantalla de inicio".
+## Posibles clientes
+- Incluye 10 anuncios/contactos potenciales incorporados desde los informes del 23/12/2026.
+- Se pueden buscar, filtrar, editar, añadir y eliminar.
+- Cada registro conserva el enlace de origen y las observaciones sobre requisitos pendientes.
+- Son pistas comerciales, no colaboraciones ni cargas confirmadas: verifica vigencia, peso, palets, compatibilidad del vehículo, tarifa y pago.
+- La sección no contacta empresas ni acepta portes.
 
-## Importación de ofertas
-En Ofertas → Importar oportunidades, selecciona un JSON con un array de ofertas o un objeto `{ "offers": [...] }`.
-Campos admitidos: `company`, `origin`, `destination`, `price`, `km`, `pallets`, `weight`, `kind`, `date`, `status`, `url`, `notes`.
-`kind` puede ser `regular` o `single`.
+## Instalación / actualización
+Sustituye los archivos de la versión anterior por los cinco archivos de esta carpeta en el mismo repositorio/alojamiento HTTPS. Abre la web en Chrome Android y recarga. Si está instalada como PWA, ciérrala y vuelve a abrirla para cargar la nueva versión.
 
-## Límites importantes
-- Esta versión no está conectada automáticamente al agente de búsqueda de ChatGPT.
-- No recoge ofertas de plataformas privadas ni requiere credenciales.
-- No envía mensajes, llamadas, presupuestos ni acepta cargas.
-- Los datos se guardan en el almacenamiento local del navegador/dispositivo. Exporta una copia periódicamente.
-- Las distancias introducidas son estimaciones; Google Maps abre la ruta para comprobarlas.
-- Verifica la carga útil real del vehículo en la ficha técnica: MMA no es carga útil.
+## Datos
+Las ofertas y los posibles clientes se guardan por separado en el almacenamiento local del dispositivo. Exporta una copia periódicamente. No borres los datos del navegador si quieres conservarlos.
