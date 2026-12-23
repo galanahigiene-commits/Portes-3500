@@ -2,181 +2,122 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#12243a"><meta name="description" content="Gestión de oportunidades de transporte para camión de 3.500 kg.">
+<meta name="theme-color" content="#12243a"><meta name="description" content="Gestión de portes y clientes para camión de 3.500 kg.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Portes 3.500</title>
 <style>
-:root{color-scheme:light;--bg:#f2f5f8;--card:#fff;--ink:#172538;--muted:#64748b;--line:#dce3eb;--blue:#174a78;--blue2:#23699e;--green:#147d54;--red:#b54747}
+:root{color-scheme:light;--bg:#f2f5f8;--card:#fff;--ink:#172538;--muted:#64748b;--line:#dce3eb;--blue:#174a78;--green:#147d54;--red:#b54747;--amber:#986300}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{background:#12243a;color:white;padding:18px 16px 14px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}
-header h1{font-size:21px;margin:0}header p{margin:4px 0 0;color:#c5d3e2;font-size:12px}
-main{max-width:760px;margin:auto;padding:14px 12px 90px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
-.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px}.stat small,.muted{color:var(--muted)}
-.stat strong{display:block;font-size:21px;margin-top:3px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
-nav button{border:0;background:white;color:var(--muted);padding:11px 3px 9px;font-size:11px}nav button.active{color:var(--blue);font-weight:700}
-nav span{display:block;font-size:19px;margin-bottom:2px}
-.page{display:none}.page.active{display:block}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-button,.button{border:0;border-radius:10px;padding:11px 13px;background:var(--blue);color:white;font-weight:650;font-size:14px;cursor:pointer}
-button.secondary{background:#e8eef5;color:var(--blue)}button.danger{background:#fae9e9;color:var(--red)}
-input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font:inherit}
-label{display:block;color:var(--muted);font-size:12px;margin:8px 0 5px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.filters{display:grid;grid-template-columns:1fr 120px;gap:8px;margin:12px 0}
-.offer{background:white;border:1px solid var(--line);border-radius:13px;padding:13px;margin:9px 0}
-.badge{font-size:11px;border-radius:20px;padding:4px 8px;background:#edf2f7;color:#40566e}
-.price{font-size:19px;font-weight:750}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.note{font-size:12px;color:var(--muted);line-height:1.45}.result{background:#eaf3fa;border-radius:12px;padding:13px;margin-top:12px}
-.big{font-size:26px;font-weight:800}.route{padding:12px 0;border-bottom:1px solid var(--line)}
-.prospect{background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;margin:9px 0}.prospect h3{margin:8px 0 5px}.tagrow{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}.tag{font-size:11px;border-radius:20px;padding:4px 8px;background:#edf2f7;color:#40566e}
-dialog{border:0;border-radius:16px;padding:18px;width:min(94vw,560px);max-height:90vh;overflow:auto;box-shadow:0 15px 50px #0004}
-dialog::backdrop{background:#10203088}.form-actions{display:flex;gap:8px;margin-top:15px}.form-actions>*{flex:1}
-a{color:var(--blue)}.empty{text-align:center;padding:24px;color:var(--muted)}
+header{background:#12243a;color:white;padding:16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}header h1{font-size:21px;margin:0}header p{margin:4px 0 0;color:#c5d3e2;font-size:12px}
+main{max-width:850px;margin:auto;padding:14px 12px 90px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.stat,.card,.offer,.prospect{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;margin:9px 0}.stat small,.muted,.note{color:var(--muted)}.stat strong{display:block;font-size:21px;margin-top:3px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}nav button{border:0;background:white;color:var(--muted);padding:10px 2px;font-size:11px}nav button.active{color:var(--blue);font-weight:700}nav span{display:block;font-size:18px;margin-bottom:2px}
+.page{display:none}.page.active{display:block}button,.button{border:0;border-radius:10px;padding:10px 12px;background:var(--blue);color:white;font-weight:650;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}button.secondary{background:#e8eef5;color:var(--blue)}button.danger{background:#fae9e9;color:var(--red)}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font:inherit}label{display:block;color:var(--muted);font-size:12px;margin:8px 0 5px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.filters{display:grid;grid-template-columns:1fr 130px;gap:8px;margin:12px 0}.note{font-size:12px;line-height:1.45}.badge,.tag{font-size:11px;border-radius:20px;padding:4px 8px;background:#edf2f7;color:#40566e;white-space:nowrap}.ok{background:#e6f5ed;color:var(--green)}.warn{background:#fff3d8;color:var(--amber)}.bad{background:#fae9e9;color:var(--red)}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.price{font-size:18px;font-weight:750}.empty{text-align:center;padding:24px;color:var(--muted)}.result{background:#eaf3fa;border-radius:12px;padding:13px;margin-top:12px}.big{font-size:25px;font-weight:800}.route{padding:12px 0;border-bottom:1px solid var(--line)}
+dialog{border:0;border-radius:16px;padding:18px;width:min(94vw,600px);max-height:92vh;overflow:auto;box-shadow:0 15px 50px #0004}dialog::backdrop{background:#10203088}.form-actions{display:flex;gap:8px;margin-top:15px}.form-actions>*{flex:1}
 @media(min-width:650px){main{padding-top:20px}.stats{gap:12px}}
-</style>
-</head>
+</style></head>
 <body>
-<header><div class="row"><div><h1>🚚 Portes 3.500</h1><p>Observatorio de cargas · Base: Igualada</p></div><span class="badge" style="background:#29435d;color:#fff">V1 ANDROID</span></div></header>
+<header><div class="row"><div><h1>🚚 Portes 3.500</h1><p>Gestión de cargas y clientes · Base: Igualada</p></div><span class="badge" style="background:#29435d;color:#fff">V2 · 800 KG</span></div></header>
 <main>
-<section class="stats">
- <div class="stat"><small>Oportunidades</small><strong id="total">0</strong></div>
- <div class="stat"><small>Favoritas</small><strong id="favtotal">0</strong></div>
- <div class="stat"><small>En seguimiento</small><strong id="watchtotal">0</strong></div>
-</section>
+<section class="stats"><div class="stat"><small>Ofertas</small><strong id="total">0</strong></div><div class="stat"><small>Favoritas</small><strong id="favtotal">0</strong></div><div class="stat"><small>Clientes</small><strong id="clienttotal">0</strong></div></section>
+
 <section id="page-offers" class="page active">
  <div class="row"><h2>Ofertas</h2><button id="newOffer">＋ Añadir</button></div>
  <div class="filters"><input id="query" placeholder="Empresa, origen o destino"><select id="typeFilter"><option value="all">Todas</option><option value="regular">Regulares</option><option value="single">Puntuales</option></select></div>
- <div class="note">Solo ofertas que tú importes o registres. La app no contacta con empresas ni contrata cargas.</div>
+ <p class="note">Una oportunidad no es una carga confirmada. Comprueba siempre peso real, medidas, palets, tarifa, horario y pago antes de aceptar.</p>
  <div id="offers"></div>
- <div class="card"><b>Importar oportunidades del agente</b><p class="note">Cuando tengas un archivo JSON con ofertas, impórtalo aquí. También puedes registrar cada oportunidad manualmente.</p><input id="importFile" type="file" accept=".json,application/json"><div class="actions"><button class="secondary" id="exportData">Exportar mis datos</button><button class="secondary" id="clearData">Borrar datos</button></div></div>
+ <div class="card"><b>Copias de seguridad</b><p class="note">Exporta ofertas, clientes y configuración antes de actualizar o cambiar de dispositivo.</p><input id="importFile" type="file" accept=".json,application/json"><div class="actions"><button class="secondary" id="exportData">Exportar todos los datos</button><button class="secondary" id="clearOffers">Borrar ofertas</button></div></div>
 </section>
-<section id="page-routes" class="page">
- <h2>Rutas y retornos</h2><div class="card"><b>Base operativa</b><p>Igualada, Barcelona, Cataluña</p><p class="note">Selecciona una oferta para abrir el trayecto en Google Maps. Comprueba los kilómetros de ida, acceso a carga y retorno vacío.</p></div>
- <div id="routes"></div>
-</section>
-<section id="page-calc" class="page">
- <h2>Calculadora de rentabilidad</h2><div class="card">
- <div class="grid"><div><label>Precio del porte (€)</label><input id="price" type="number" min="0" step=".01" value="180"></div><div><label>Kilómetros totales</label><input id="km" type="number" min="0" value="120"></div>
- <div><label>Consumo (L/100 km)</label><input id="cons" type="number" min="0" step=".1" value="11"></div><div><label>Gasóleo (€/L)</label><input id="fuel" type="number" min="0" step=".01" value="1.55"></div>
- <div><label>Peajes (€)</label><input id="tolls" type="number" min="0" step=".01" value="0"></div><div><label>Otros costes (€)</label><input id="other" type="number" min="0" step=".01" value="15"></div>
- <div><label>Mantenimiento/neumáticos por km (€)</label><input id="wear" type="number" min="0" step=".01" value=".12"></div><div><label>Coste fijo asignado (€)</label><input id="fixed" type="number" min="0" step=".01" value="0"></div></div>
- <button style="width:100%;margin-top:14px" id="doCalc">Calcular</button>
- <div class="result"><div class="note">Resultado estimado antes de impuestos y costes no incluidos</div><div class="big" id="net">144,54 €</div><div id="perkm" class="note"></div><hr style="border:0;border-top:1px solid #cbd9e6"><div class="row"><span>Combustible</span><b id="fuelcost">20,46 €</b></div><div class="row"><span>Otros costes calculados</span><b id="allcost">35,46 €</b></div></div>
- <p class="note">Añade seguros, cuota de autónomo, amortización, tiempo de carga/espera, gestoría e impuestos. No confundas MMA 3.500 kg con carga útil: verifica la ficha técnica.</p></div>
-</section>
-<section id="page-saved" class="page"><h2>Seguimiento</h2><div class="row"><span class="muted">Favoritas y oportunidades en observación</span><button class="secondary" id="showAll">Ver todas</button></div><div id="saved"></div></section>
+
+<section id="page-routes" class="page"><h2>Rutas y retornos</h2><div class="card"><b>Base operativa</b><p>Igualada, Barcelona, Cataluña</p><p class="note">Revisa kilómetros de ida, retorno vacío, peajes y tiempo de espera.</p></div><div id="routes"></div></section>
+
+<section id="page-calc" class="page"><h2>Calculadora de rentabilidad</h2><div class="card">
+<div class="grid"><div><label>Precio del porte (€)</label><input id="price" type="number" min="0" step=".01" value="180"></div><div><label>Kilómetros totales</label><input id="km" type="number" min="0" value="120"></div>
+<div><label>Consumo (L/100 km)</label><input id="cons" type="number" min="0" step=".1" value="11"></div><div><label>Gasóleo (€/L)</label><input id="fuel" type="number" min="0" step=".01" value="1.55"></div>
+<div><label>Peajes (€)</label><input id="tolls" type="number" min="0" step=".01" value="0"></div><div><label>Otros costes (€)</label><input id="other" type="number" min="0" step=".01" value="15"></div>
+<div><label>Desgaste por km (€)</label><input id="wear" type="number" min="0" step=".01" value=".12"></div><div><label>Coste fijo asignado (€)</label><input id="fixed" type="number" min="0" step=".01" value="0"></div></div>
+<button style="width:100%;margin-top:14px" id="doCalc">Calcular</button><div class="result"><div class="note">Margen estimado antes de impuestos y costes no incluidos</div><div class="big" id="net">—</div><div id="perkm" class="note"></div><hr><div class="row"><span>Combustible</span><b id="fuelcost">—</b></div><div class="row"><span>Costes totales</span><b id="allcost">—</b></div></div>
+<p class="note">Incluye seguros, cuota de autónomo, amortización, gestoría, impuestos y tu tiempo para obtener el coste real.</p></div></section>
+
+<section id="page-saved" class="page"><h2>Seguimiento</h2><p class="note">Ofertas marcadas como favoritas o en seguimiento.</p><div id="saved"></div></section>
+
 <section id="page-clients" class="page">
  <div class="row"><h2>Posibles clientes</h2><button id="newClient">＋ Añadir</button></div>
- <p class="note">Empresas y anuncios que podrían necesitar un transportista. Son contactos potenciales, no cargas confirmadas. Comprueba vigencia, condiciones y compatibilidad antes de considerarlos.</p>
- <div class="filters"><input id="clientQuery" placeholder="Empresa, localidad o zona"><select id="clientFilter"><option value="all">Todos</option><option>Por verificar</option><option>Interesante</option><option>No encaja</option><option>Descartado</option></select></div>
- <div class="row"><span class="muted" id="clientCount">0 posibles clientes</span><button class="secondary" id="exportClients">Exportar lista</button></div>
- <div id="clients"></div>
+ <p class="note">Prospectos comerciales: no son cargas confirmadas ni colaboraciones contratadas. Verifica que el anuncio siga vigente y que la empresa exista.</p>
+ <div class="filters"><input id="clientQuery" placeholder="Empresa, localidad, contacto"><select id="clientFilter"><option value="all">Todos</option><option>Por verificar</option><option>Contactar</option><option>Contactado</option><option>Negociando</option><option>Cliente habitual</option><option>No encaja</option><option>Descartado</option></select></div>
+ <div class="row"><span class="muted" id="clientCount">0 posibles clientes</span><button class="secondary" id="exportClients">Exportar clientes</button></div><div id="clients"></div>
+</section>
+
+<section id="page-vehicle" class="page">
+ <h2>Mi vehículo y compatibilidad</h2><div class="card">
+ <div class="grid"><div><label>MMA (kg)</label><input id="vMma" type="number" value="3500"></div><div><label>Carga útil máxima (kg)</label><input id="vPayload" type="number" value="800"></div><div><label>Tipo de caja</label><select id="vBody"><option value="cerrada">Caja cerrada</option><option value="lona">Lona</option><option value="otro">Otro</option></select></div><div><label>Plataforma elevadora</label><select id="vLift"><option value="yes">Sí</option><option value="no">No</option></select></div><div><label>Transpaleta</label><select id="vPalletJack"><option value="yes">Sí</option><option value="no">No</option></select></div><div><label>Palets máximos (según medidas)</label><input id="vPallets" type="number" min="0" placeholder="Indicar si lo sabes"></div></div>
+ <p class="note">Configuración inicial: 3.500 kg MMA y 800 kg de carga útil. La carga útil debe contrastarse con la ficha técnica y el peso real del vehículo. No se debe superar aunque el anuncio lo permita.</p><button id="saveVehicle">Guardar vehículo</button><div id="vehicleSaved" class="note"></div></div>
+ <h3>Reglas de compatibilidad</h3><div class="card note">• Compatible: los requisitos conocidos encajan y el peso no supera 800 kg.<br>• Por verificar: falta peso, dimensiones, número de palets o algún requisito.<br>• No compatible: peso superior a 800 kg o exige un equipamiento que no tienes.<br><br>La clasificación es orientativa; verifica siempre distribución de pesos, volumen, medidas y límites por eje.</div>
 </section>
 </main>
 <nav>
 <button class="active" data-page="offers"><span>📦</span>Ofertas</button><button data-page="routes"><span>🗺️</span>Rutas</button><button data-page="calc"><span>🧮</span>Rentabilidad</button><button data-page="saved"><span>☆</span>Seguimiento</button><button data-page="clients"><span>🏢</span>Clientes</button>
 </nav>
+
 <dialog id="offerDialog"><form id="offerForm"><h3 id="dialogTitle">Nueva oportunidad</h3><input type="hidden" id="editId">
-<div class="grid"><div><label>Empresa / fuente</label><input id="company" required></div><div><label>Tipo de porte</label><select id="kind"><option value="single">Puntual</option><option value="regular">Colaboración regular</option></select></div>
-<div><label>Origen</label><input id="origin" required></div><div><label>Destino</label><input id="destination" required></div>
-<div><label>Precio (€)</label><input id="offerPrice" type="number" min="0" step=".01"></div><div><label>Km totales estimados</label><input id="offerKm" type="number" min="0"></div>
-<div><label>Palets</label><input id="pallets" type="number" min="0"></div><div><label>Peso (kg)</label><input id="weight" type="number" min="0"></div>
-<div><label>Fecha / referencia</label><input id="date"></div><div><label>Estado</label><select id="status"><option>Por revisar</option><option>Interesante</option><option>Descartada</option><option>Contactar yo</option></select></div></div>
-<label>Enlace de publicación</label><input id="url" type="url" placeholder="https://..."><label>Notas</label><input id="notes" placeholder="Pago, esperas, retorno, requisitos…">
+<div class="grid"><div><label>Empresa / fuente</label><input id="company" required></div><div><label>Tipo</label><select id="kind"><option value="single">Puntual</option><option value="regular">Colaboración regular</option></select></div><div><label>Origen</label><input id="origin" required></div><div><label>Destino</label><input id="destination" required></div><div><label>Precio (€)</label><input id="offerPrice" type="number" min="0" step=".01"></div><div><label>Km totales</label><input id="offerKm" type="number" min="0"></div><div><label>Palets</label><input id="pallets" type="number" min="0"></div><div><label>Peso total (kg)</label><input id="weight" type="number" min="0"></div><div><label>Fecha / referencia</label><input id="date"></div><div><label>Estado</label><select id="status"><option>Por revisar</option><option>Interesante</option><option>Contactar</option><option>Confirmada</option><option>Descartada</option></select></div></div>
+<label>Requiere plataforma</label><select id="needsLift"><option value="unknown">No se sabe</option><option value="yes">Sí</option><option value="no">No</option></select><label>Requiere transpaleta</label><select id="needsJack"><option value="unknown">No se sabe</option><option value="yes">Sí</option><option value="no">No</option></select><label>Enlace</label><input id="url" type="url" placeholder="https://..."><label>Notas</label><input id="notes" placeholder="Mercancía, medidas, horarios, pago, esperas…">
 <div class="form-actions"><button type="submit">Guardar</button><button type="button" class="secondary" id="closeDialog">Cancelar</button></div></form></dialog>
+
 <dialog id="clientDialog"><form id="clientForm"><h3 id="clientDialogTitle">Nuevo posible cliente</h3><input type="hidden" id="clientId">
-<div><label>Empresa / nombre del anuncio</label><input id="clientCompany" required></div>
-<div class="grid"><div><label>Localidad / origen</label><input id="clientOrigin" required></div><div><label>Zona / destino</label><input id="clientDestination"></div>
-<div><label>Tipo de colaboración</label><select id="clientKind"><option value="regular">Regular</option><option value="single">Puntual</option><option value="unknown">Sin confirmar</option></select></div><div><label>Precio anunciado (€)</label><input id="clientPrice" type="number" min="0" step=".01"></div>
-<div><label>Estado</label><select id="clientStatus"><option>Por verificar</option><option>Interesante</option><option>No encaja</option><option>Descartado</option></select></div><div><label>Fecha de revisión</label><input id="clientDate" type="date"></div></div>
-<label>Enlace del anuncio</label><input id="clientUrl" type="url" placeholder="https://...">
-<label>Observaciones / requisitos pendientes</label><input id="clientNotes" placeholder="Tarifa, peso, palets, plataforma, pago…">
+<label>Empresa / nombre del anuncio</label><input id="clientCompany" required>
+<div class="grid"><div><label>Localidad / origen</label><input id="clientOrigin" required></div><div><label>Zona / destino</label><input id="clientDestination"></div><div><label>Tipo colaboración</label><select id="clientKind"><option value="regular">Regular</option><option value="single">Puntual</option><option value="unknown">Sin confirmar</option></select></div><div><label>Tarifa anunciada (€)</label><input id="clientPrice" type="number" min="0" step=".01"></div><div><label>Estado comercial</label><select id="clientStatus"><option>Por verificar</option><option>Contactar</option><option>Contactado</option><option>Negociando</option><option>Cliente habitual</option><option>No encaja</option><option>Descartado</option></select></div><div><label>Próximo seguimiento</label><input id="clientDate" type="date"></div><div><label>Teléfono</label><input id="clientPhone" type="tel"></div><div><label>Correo</label><input id="clientEmail" type="email"></div><div><label>Persona de contacto</label><input id="clientPerson"></div><div><label>Tarifa por día (€)</label><input id="clientDayRate" type="number" min="0" step=".01"></div><div><label>Tarifa por palet (€)</label><input id="clientPalletRate" type="number" min="0" step=".01"></div><div><label>Último contacto</label><input id="clientLastContact" type="date"></div></div>
+<label>Enlace del anuncio / web</label><input id="clientUrl" type="url" placeholder="https://..."><label>Observaciones / historial comercial</label><textarea id="clientNotes" rows="3" style="width:100%;border:1px solid var(--line);border-radius:9px;padding:10px;font:inherit"></textarea>
 <div class="form-actions"><button type="submit">Guardar</button><button type="button" class="secondary" id="closeClientDialog">Cancelar</button></div></form></dialog>
+
 <script>
 const $=id=>document.getElementById(id), euro=n=>Number(n||0).toLocaleString('es-ES',{style:'currency',currency:'EUR'});
-let data=JSON.parse(localStorage.getItem('portes3500')||'[]');
-let favourites=new Set(JSON.parse(localStorage.getItem('portes3500fav')||'[]'));
-let watching=new Set(JSON.parse(localStorage.getItem('portes3500watch')||'[]'));
-const initialClients=[{"id": "lead-1", "company": "Empresa no identificada – anuncio de autónomo carrozado", "origin": "Barcelona y alrededores", "destination": "Barcelona y alrededores", "kind": "regular", "price": 0, "url": "https://www.milanuncios.com/transportistas-en-barcelona/autonomo-carrozado.htm", "notes": "Anuncio reciente consultado el 23/12/2026. Busca camión carrozado de 3.500 kg para reparto de lunes a viernes y facturación fija. No confirma plataforma, carga útil, mercancía, palets, tarifa ni pago. Verificar caja cerrada y carga útil real.", "status": "Por verificar", "date": "2026-12-23"}, {"id": "lead-2", "company": "Empresa de logística y transporte no identificada", "origin": "Castellbisbal, Barcelona", "destination": "Rutas fijas; destinos no publicados", "kind": "regular", "price": 0, "url": "https://www.milanuncios.com/transportistas-en-barcelona/transporte-autonomo.htm", "notes": "Busca autónomos con camión carrozado y plataforma para rutas fijas. No publica mercancía, palets, peso, kilómetros, tarifa ni condiciones de pago. Confirmar que admite caja cerrada y MMA de 3.500 kg.", "status": "Por verificar", "date": "2026-12-23"}, {"id": "lead-3", "company": "Empresa no identificada – reparto Barcelona", "origin": "L'Hospitalet de Llobregat, Barcelona", "destination": "Barcelona y provincia", "kind": "regular", "price": 0, "url": "https://www.milanuncios.com/transportistas-en-barcelona/precisan-autonomos.htm", "notes": "Busca autónomos con camión carrozado, con o sin plataforma, para ruta diaria. No constan mercancía, palets, peso, kilómetros, tarifa ni pago. Verificar que sea carga paletizada y compatible con el vehículo.", "status": "Por verificar", "date": "2026-12-23"}, {"id": "lead-4", "company": "MJ LOGISTICA", "origin": "Barcelona; base exacta no indicada", "destination": "Rutas organizadas; destinos no publicados", "kind": "regular", "price": 0, "url": "https://www.milanuncios.com/transportistas/buscamos-autonomos-3-500-kg-603423994.htm", "notes": "Anuncia colaboración estable para autónomos con camión de 3.500 kg en distribución de muebles y electrodomésticos. Anuncio antiguo (aprox. 5 meses a 23/12/2026): vigencia por confirmar. No indica plataforma, caja cerrada, carga útil, palets, peso, tarifa ni plazo de pago.", "status": "Por verificar", "date": "2026-12-23"}, {"id": "lead-5", "company": "Empresa de transporte no identificada – ruta Parets", "origin": "Parets del Vallès, Barcelona", "destination": "Vic o Manresa, Barcelona", "kind": "regular", "price": 200, "url": "https://www.milanuncios.com/transportistas/busco-autonomo-carrozado-plataforma-622088330.htm", "notes": "Anuncia ruta diaria de 10–15 entregas, aprox. 70% palets y 30% paquetes, por 200 €/día + IVA. Requiere autónomo, camión carrozado con plataforma, tarjeta de transporte y seguros. Peso, km, horario y pago por confirmar. Comprobar carga útil antes de aceptar.", "status": "Por verificar", "date": "2026-12-23"}, {"id": "lead-6", "company": "Empresa situada en Sabadell – nombre no publicado", "origin": "Sabadell, Barcelona", "destination": "Repartos diarios; zona no indicada", "kind": "regular", "price": 0, "url": "https://www.tablondeanuncios.com/trabajo/autonomo-camion-3500-kg-carga-util.htm", "notes": "Anuncio fechado 15/12/2026. Busca transportista autónomo con camión propio para repartos diarios; salario a convenir. No especifica caja, plataforma, mercancía, palets, peso, km, horario ni pago.", "status": "Por verificar", "date": "2026-12-23"}, {"id": "lead-7", "company": "Empresa no identificada – anuncio carrozado 541350054", "origin": "Barcelona y alrededores", "destination": "Barcelona y alrededores", "kind": "regular", "price": 0, "url": "https://www.milanuncios.com/transportistas/autonomo-con-carrozado-541350054.htm", "notes": "Anuncio visible hace 2 días al consultarlo el 23/12/2026. Busca autónomos con camión carrozado de 3.500 kg para reparto de lunes a viernes y facturación fija. Plataforma, caja cerrada, carga útil, mercancía, tarifa y pago por confirmar.", "status": "Por verificar", "date": "2026-12-23"}, {"id": "lead-8", "company": "Empresa de transporte no identificada – Cornellà", "origin": "Cornellà de Llobregat, Barcelona", "destination": "No indicado", "kind": "regular", "price": 0, "url": "https://www.milanuncios.com/transportistas-en-barcelona/carrozado.htm", "notes": "Busca autónomo con carrozado y plataforma para trabajo fijo de lunes a viernes. Valora carrozado de lona y carga lateral, por lo que podría no encajar con caja cerrada. Mantener como pista hasta confirmar.", "status": "Por verificar", "date": "2026-12-23"}, {"id": "lead-9", "company": "Empresa de transportes no identificada – entorno aeropuerto", "origin": "El Prat de Llobregat, Barcelona", "destination": "No indicado; servicio relacionado con aeropuerto de Barcelona", "kind": "regular", "price": 0, "url": "https://www.milanuncios.com/transportistas-en-barcelona/necesitan-autonomos.htm", "notes": "Anuncia ruta fija diaria para autónomos con carrozado y plataforma. No constan mercancía, MMA, carga útil, palets, peso, km, tarifa ni pago. Confirmar caja cerrada y compatibilidad.", "status": "Por verificar", "date": "2026-12-23"}, {"id": "lead-10", "company": "Empresa de transportes no identificada – ruta Sabadell", "origin": "Abrera, Barcelona", "destination": "Sabadell, Barcelona", "kind": "regular", "price": 0, "url": "https://www.milanuncios.com/transportistas-en-barcelona/plataforma.htm", "notes": "Necesita camión carrozado con plataforma para ruta fija diaria; indica que no es paquetería. No constan MMA, tipo de caja, mercancía, palets, peso, km, tarifa ni pago. Confirmar compatibilidad.", "status": "Por verificar", "date": "2026-12-23"}];
-let clients=JSON.parse(localStorage.getItem('portes3500clients')||'null');
-if(!Array.isArray(clients)){clients=initialClients;localStorage.setItem('portes3500clients',JSON.stringify(clients));}
-
+const read=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??f}catch{return f}};
+let data=read('portes3500',[]),favourites=new Set(read('portes3500fav',[])),watching=new Set(read('portes3500watch',[]));
+let clients=read('portes3500clients',[]);
+let vehicle=read('portes3500vehicle',{mma:3500,payload:800,body:'cerrada',lift:'yes',palletJack:'yes',pallets:''});
 function persist(){localStorage.setItem('portes3500',JSON.stringify(data));localStorage.setItem('portes3500fav',JSON.stringify([...favourites]));localStorage.setItem('portes3500watch',JSON.stringify([...watching]));localStorage.setItem('portes3500clients',JSON.stringify(clients));render()}
 function esc(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function compatibility(x){
+ const w=Number(x.weight||0),n=Number(x.pallets||0);
+ if(w>Number(vehicle.payload||800))return {label:'No compatible',cls:'bad',reason:`Peso ${w} kg superior a ${vehicle.payload} kg`};
+ if(x.needsLift==='yes'&&vehicle.lift!=='yes')return {label:'No compatible',cls:'bad',reason:'Exige plataforma y el vehículo no dispone de ella'};
+ if(x.needsJack==='yes'&&vehicle.palletJack!=='yes')return {label:'No compatible',cls:'bad',reason:'Exige transpaleta y el vehículo no dispone de ella'};
+ if(!w||!n||x.needsLift==='unknown'||x.needsJack==='unknown')return {label:'Por verificar',cls:'warn',reason:'Faltan datos de peso, palets o requisitos'};
+ if(vehicle.pallets&&n>Number(vehicle.pallets))return {label:'No compatible',cls:'bad',reason:'Supera el número de palets configurado'};
+ return {label:'Compatible*',cls:'ok',reason:'Revisar también medidas, volumen y distribución de peso'};
+}
 function render(){
- if($('clientQuery'))renderClients();
- $('total').textContent=data.length;$('favtotal').textContent=favourites.size;$('watchtotal').textContent=watching.size;
- const q=$('query').value.toLowerCase(),f=$('typeFilter').value;
- const filtered=data.filter(x=>(f==='all'||x.kind===f)&&[x.company,x.origin,x.destination].join(' ').toLowerCase().includes(q));
+ $('total').textContent=data.length;$('favtotal').textContent=favourites.size;$('clienttotal').textContent=clients.length;
+ const q=$('query').value.toLowerCase(),f=$('typeFilter').value,filtered=data.filter(x=>(f==='all'||x.kind===f)&&[x.company,x.origin,x.destination].join(' ').toLowerCase().includes(q));
  $('offers').innerHTML=filtered.length?filtered.map(card).join(''):'<div class="empty">Todavía no hay ofertas. Añade una o importa un archivo JSON.</div>';
  $('saved').innerHTML=data.filter(x=>favourites.has(x.id)||watching.has(x.id)).map(card).join('')||'<div class="empty">No tienes oportunidades guardadas.</div>';
- $('routes').innerHTML=data.length?data.map(x=>`<div class="route"><b>${esc(x.origin)} → ${esc(x.destination)}</b><p class="note">${esc(x.company)} · ${x.km||'Km sin indicar'} km estimados · ${x.price?euro(x.price):'Sin precio'}</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(x.origin)}&destination=${encodeURIComponent(x.destination)}&travelmode=driving">Abrir ruta en Google Maps ↗</a></div>`).join(''):'<div class="empty">Añade oportunidades para ver sus rutas.</div>';
+ $('routes').innerHTML=data.length?data.map(x=>`<div class="route"><b>${esc(x.origin)} → ${esc(x.destination)}</b><p class="note">${esc(x.company)} · ${x.km||'Km sin indicar'} km · ${x.price?euro(x.price):'Sin precio'}</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(x.origin)}&destination=${encodeURIComponent(x.destination)}&travelmode=driving">Abrir ruta en Google Maps ↗</a></div>`).join(''):'<div class="empty">Añade oportunidades para ver rutas.</div>';
+ renderClients();
 }
-function renderClients(){
- const q=$('clientQuery').value.toLocaleLowerCase('es'), f=$('clientFilter').value;
- const list=clients.filter(x=>(f==='all'||x.status===f)&&[x.company,x.origin,x.destination,x.notes].join(' ').toLocaleLowerCase('es').includes(q));
- $('clientCount').textContent=`${list.length} de ${clients.length} posibles clientes`;
- $('clients').innerHTML=list.length?list.map(x=>`<article class="prospect"><div class="row"><b>${esc(x.company)}</b><span class="badge">${x.kind==='regular'?'Regular':x.kind==='single'?'Puntual':'Sin confirmar'}</span></div><h3>${esc(x.origin)}${x.destination?' → '+esc(x.destination):''}</h3><div class="tagrow"><span class="tag">${esc(x.status||'Por verificar')}</span><span class="tag">${x.price?euro(x.price):'Tarifa no publicada'}</span></div><div class="note">${esc(x.date||'Fecha no indicada')} · ${esc(x.notes||'Sin observaciones')}</div><div class="actions">${x.url?`<a class="button" target="_blank" rel="noopener" href="${esc(x.url)}">Ver anuncio ↗</a>`:''}<button class="secondary" onclick="editClient('${x.id}')">Editar</button><button class="danger" onclick="deleteClient('${x.id}')">Eliminar</button></div></article>`).join(''):'<div class="empty">No hay posibles clientes con esos filtros.</div>';
-}
-window.editClient=id=>{const x=clients.find(y=>y.id===id);if(!x)return;fillClient(x);$('clientDialog').showModal()};
-window.deleteClient=id=>{if(confirm('¿Eliminar este posible cliente?')){clients=clients.filter(x=>x.id!==id);persist()}};
-function fillClient(x={}){const m={clientId:'id',clientCompany:'company',clientOrigin:'origin',clientDestination:'destination',clientKind:'kind',clientPrice:'price',clientStatus:'status',clientDate:'date',clientUrl:'url',clientNotes:'notes'};for(const [el,k] of Object.entries(m))$(el).value=x[k]??(el==='clientKind'?'unknown':el==='clientStatus'?'Por verificar':'');$('clientDialogTitle').textContent=x.id?'Editar posible cliente':'Nuevo posible cliente'}
+function card(x){const c=compatibility(x);return `<article class="offer"><div class="row"><b>${esc(x.company)}</b><span class="badge">${x.kind==='regular'?'Regular':'Puntual'}</span></div><h3>${esc(x.origin)} → ${esc(x.destination)}</h3><div class="note">${x.pallets||'—'} palets · ${x.weight?x.weight+' kg':'Peso sin indicar'} · ${x.km||'—'} km</div><div class="tagrow"><span class="tag ${c.cls}">${c.label}</span></div><div class="note">${esc(c.reason)}</div><div class="row" style="margin-top:8px"><span class="price">${x.price?euro(x.price):'Precio no publicado'}</span><span class="badge">${esc(x.status||'Por revisar')}</span></div><div class="note">${esc(x.date||'Fecha no indicada')} ${x.notes?'· '+esc(x.notes):''}</div><div class="actions"><button class="secondary" onclick="toggleFav('${x.id}')">${favourites.has(x.id)?'★ Favorita':'☆ Favorita'}</button><button class="secondary" onclick="toggleWatch('${x.id}')">${watching.has(x.id)?'✓ Seguimiento':'＋ Seguimiento'}</button><button class="secondary" onclick="editOffer('${x.id}')">Editar</button><button class="secondary" onclick="calcOffer('${x.id}')">Calcular</button>${x.url?`<a class="button" target="_blank" rel="noopener" href="${esc(x.url)}">Ver fuente ↗</a>`:''}<button class="danger" onclick="deleteOffer('${x.id}')">Eliminar</button></div></article>`}
+function renderClients(){const q=$('clientQuery').value.toLocaleLowerCase('es'),f=$('clientFilter').value,list=clients.filter(x=>(f==='all'||x.status===f)&&[x.company,x.origin,x.destination,x.notes,x.phone,x.email,x.person].join(' ').toLocaleLowerCase('es').includes(q));$('clientCount').textContent=`${list.length} de ${clients.length} posibles clientes`;$('clients').innerHTML=list.length?list.map(x=>`<article class="prospect"><div class="row"><b>${esc(x.company)}</b><span class="badge">${x.kind==='regular'?'Regular':x.kind==='single'?'Puntual':'Sin confirmar'}</span></div><h3>${esc(x.origin)}${x.destination?' → '+esc(x.destination):''}</h3><div class="tagrow"><span class="tag">${esc(x.status||'Por verificar')}</span><span class="tag">${x.price?euro(x.price):'Tarifa no publicada'}</span>${x.dayRate?`<span class="tag">${euro(x.dayRate)}/día</span>`:''}${x.palletRate?`<span class="tag">${euro(x.palletRate)}/palet</span>`:''}</div><div class="note">${x.person?'Contacto: '+esc(x.person)+' · ':''}${x.phone?'Tel: '+esc(x.phone)+' · ':''}${x.email?esc(x.email):''}</div><div class="note">Último contacto: ${esc(x.lastContact||'No registrado')} · Próximo seguimiento: ${esc(x.date||'No programado')}</div><div class="note">${esc(x.notes||'Sin observaciones')}</div><div class="actions">${x.url?`<a class="button" target="_blank" rel="noopener" href="${esc(x.url)}">Ver anuncio ↗</a>`:''}<button class="secondary" onclick="editClient('${x.id}')">Editar</button><button class="danger" onclick="deleteClient('${x.id}')">Eliminar</button></div></article>`).join(''):'<div class="empty">No hay posibles clientes con esos filtros.</div>'}
+window.toggleFav=id=>{favourites.has(id)?favourites.delete(id):favourites.add(id);persist()};window.toggleWatch=id=>{watching.has(id)?watching.delete(id):watching.add(id);persist()};window.deleteOffer=id=>{if(confirm('¿Eliminar esta oferta?')){data=data.filter(x=>x.id!==id);favourites.delete(id);watching.delete(id);persist()}};
+function fillOffer(x={}){const m={editId:'id',company:'company',kind:'kind',origin:'origin',destination:'destination',offerPrice:'price',offerKm:'km',pallets:'pallets',weight:'weight',date:'date',status:'status',needsLift:'needsLift',needsJack:'needsJack',url:'url',notes:'notes'};for(const [el,k] of Object.entries(m))$(el).value=x[k]??(el==='kind'?'single':el==='status'?'Por revisar':el==='needsLift'||el==='needsJack'?'unknown':'');$('dialogTitle').textContent=x.id?'Editar oportunidad':'Nueva oportunidad'}
+window.editOffer=id=>{const x=data.find(y=>y.id===id);if(x){fillOffer(x);$('offerDialog').showModal()}};window.calcOffer=id=>{const x=data.find(y=>y.id===id);if(!x)return;$('price').value=x.price||0;$('km').value=x.km||0;document.querySelector('[data-page="calc"]').click();calculate()};
+$('newOffer').onclick=()=>{fillOffer();$('offerDialog').showModal()};$('closeDialog').onclick=()=>$('offerDialog').close();
+$('offerForm').onsubmit=e=>{e.preventDefault();const id=$('editId').value||crypto.randomUUID(),x={id,company:$('company').value,kind:$('kind').value,origin:$('origin').value,destination:$('destination').value,price:+$('offerPrice').value,km:+$('offerKm').value,pallets:+$('pallets').value,weight:+$('weight').value,date:$('date').value,status:$('status').value,needsLift:$('needsLift').value,needsJack:$('needsJack').value,url:$('url').value,notes:$('notes').value};const i=data.findIndex(y=>y.id===id);if(i>=0)data[i]=x;else data.unshift(x);$('offerDialog').close();persist()};
+function fillClient(x={}){const m={clientId:'id',clientCompany:'company',clientOrigin:'origin',clientDestination:'destination',clientKind:'kind',clientPrice:'price',clientStatus:'status',clientDate:'date',clientPhone:'phone',clientEmail:'email',clientPerson:'person',clientDayRate:'dayRate',clientPalletRate:'palletRate',clientLastContact:'lastContact',clientUrl:'url',clientNotes:'notes'};for(const [el,k] of Object.entries(m))$(el).value=x[k]??(el==='clientKind'?'unknown':el==='clientStatus'?'Por verificar':'');$('clientDialogTitle').textContent=x.id?'Editar posible cliente':'Nuevo posible cliente'}
+window.editClient=id=>{const x=clients.find(y=>y.id===id);if(x){fillClient(x);$('clientDialog').showModal()}};window.deleteClient=id=>{if(confirm('¿Eliminar este posible cliente?')){clients=clients.filter(x=>x.id!==id);persist()}};
 $('newClient').onclick=()=>{fillClient();$('clientDialog').showModal()};$('closeClientDialog').onclick=()=>$('clientDialog').close();
-$('clientForm').onsubmit=e=>{e.preventDefault();const id=$('clientId').value||('client-'+crypto.randomUUID());const x={id,company:$('clientCompany').value,origin:$('clientOrigin').value,destination:$('clientDestination').value,kind:$('clientKind').value,price:+$('clientPrice').value,status:$('clientStatus').value,date:$('clientDate').value,url:$('clientUrl').value,notes:$('clientNotes').value};const i=clients.findIndex(y=>y.id===id);if(i>=0)clients[i]=x;else clients.unshift(x);$('clientDialog').close();persist()};
+$('clientForm').onsubmit=e=>{e.preventDefault();const id=$('clientId').value||('client-'+crypto.randomUUID()),x={id,company:$('clientCompany').value,origin:$('clientOrigin').value,destination:$('clientDestination').value,kind:$('clientKind').value,price:+$('clientPrice').value,status:$('clientStatus').value,date:$('clientDate').value,phone:$('clientPhone').value,email:$('clientEmail').value,person:$('clientPerson').value,dayRate:+$('clientDayRate').value,palletRate:+$('clientPalletRate').value,lastContact:$('clientLastContact').value,url:$('clientUrl').value,notes:$('clientNotes').value};const i=clients.findIndex(y=>y.id===id);if(i>=0)clients[i]=x;else clients.unshift(x);$('clientDialog').close();persist()};
 $('clientQuery').oninput=renderClients;$('clientFilter').onchange=renderClients;
-$('exportClients').onclick=()=>download(new Blob([JSON.stringify({clients},null,2)],{type:'application/json'}),'portes3500-posibles-clientes.json');
-function card(x){return `<article class="offer"><div class="row"><b>${esc(x.company)}</b><span class="badge">${x.kind==='regular'?'Regular':'Puntual'}</span></div><h3 style="margin:9px 0 5px">${esc(x.origin)} → ${esc(x.destination)}</h3><div class="note">${x.pallets||'—'} palets · ${x.weight?x.weight+' kg':'Peso sin indicar'} · ${x.km||'—'} km</div><div class="row" style="margin-top:9px"><span class="price">${x.price?euro(x.price):'Precio no publicado'}</span><span class="badge">${esc(x.status||'Por revisar')}</span></div><div class="note">${esc(x.date||'Fecha no indicada')} ${x.notes?'· '+esc(x.notes):''}</div><div class="actions"><button class="secondary" onclick="toggleFav('${x.id}')">${favourites.has(x.id)?'★ Favorita':'☆ Favorita'}</button><button class="secondary" onclick="toggleWatch('${x.id}')">${watching.has(x.id)?'✓ En seguimiento':'＋ Seguimiento'}</button><button class="secondary" onclick="editOffer('${x.id}')">Editar</button><button class="secondary" onclick="calcOffer('${x.id}')">Calcular</button>${x.url?`<a class="button" target="_blank" rel="noopener" href="${esc(x.url)}">Ver fuente ↗</a>`:''}<button class="danger" onclick="deleteOffer('${x.id}')">Eliminar</button></div></article>`}
-window.toggleFav=id=>{favourites.has(id)?favourites.delete(id):favourites.add(id);persist()};
-window.toggleWatch=id=>{watching.has(id)?watching.delete(id):watching.add(id);persist()};
-window.deleteOffer=id=>{if(confirm('¿Eliminar esta oportunidad?')){data=data.filter(x=>x.id!==id);favourites.delete(id);watching.delete(id);persist()}};
-window.editOffer=id=>{const x=data.find(y=>y.id===id);if(!x)return;fill(x);$('offerDialog').showModal()};
-window.calcOffer=id=>{const x=data.find(y=>y.id===id);if(!x)return; $('price').value=x.price||0;$('km').value=x.km||0;document.querySelector('[data-page="calc"]').click();calculate()};
-function fill(x={}){const map={editId:'id',company:'company',kind:'kind',origin:'origin',destination:'destination',offerPrice:'price',offerKm:'km',pallets:'pallets',weight:'weight',date:'date',status:'status',url:'url',notes:'notes'};for(const [el,key] of Object.entries(map))$(el).value=x[key]??(el==='kind'?'single':el==='status'?'Por revisar':'');$('dialogTitle').textContent=x.id?'Editar oportunidad':'Nueva oportunidad'}
-$('newOffer').onclick=()=>{fill();$('offerDialog').showModal()};$('closeDialog').onclick=()=>$('offerDialog').close();
-$('offerForm').onsubmit=e=>{e.preventDefault();const id=$('editId').value||crypto.randomUUID();const x={id,company:$('company').value,kind:$('kind').value,origin:$('origin').value,destination:$('destination').value,price:+$('offerPrice').value,km:+$('offerKm').value,pallets:+$('pallets').value,weight:+$('weight').value,date:$('date').value,status:$('status').value,url:$('url').value,notes:$('notes').value};const i=data.findIndex(y=>y.id===id);if(i>=0)data[i]=x;else data.unshift(x);$('offerDialog').close();persist()};
-function calculate(){const p=+$('price').value||0,k=+$('km').value||0,cons=+$('cons').value||0,f=+$('fuel').value||0,t=+$('tolls').value||0,o=+$('other').value||0,w=+$('wear').value||0,fix=+$('fixed').value||0;const fc=k*cons/100*f,cost=fc+t+o+k*w+fix,margin=p-cost;$('fuelcost').textContent=euro(fc);$('allcost').textContent=euro(cost);$('net').textContent=euro(margin);$('perkm').textContent=(k?(margin/k).toFixed(2).replace('.',','):'—')+' €/km de margen estimado'}
+function calculate(){const p=+$('price').value||0,k=+$('km').value||0,co=+$('cons').value||0,f=+$('fuel').value||0,t=+$('tolls').value||0,o=+$('other').value||0,w=+$('wear').value||0,fix=+$('fixed').value||0,fc=k*co/100*f,cost=fc+t+o+k*w+fix,margin=p-cost;$('fuelcost').textContent=euro(fc);$('allcost').textContent=euro(cost);$('net').textContent=euro(margin);$('perkm').textContent=(k?(margin/k).toFixed(2).replace('.',','):'—')+' €/km de margen estimado'}
 $('doCalc').onclick=calculate;
+function loadVehicle(){ $('vMma').value=vehicle.mma??3500;$('vPayload').value=vehicle.payload??800;$('vBody').value=vehicle.body||'cerrada';$('vLift').value=vehicle.lift||'yes';$('vPalletJack').value=vehicle.palletJack||'yes';$('vPallets').value=vehicle.pallets||''}
+$('saveVehicle').onclick=()=>{vehicle={mma:+$('vMma').value||3500,payload:+$('vPayload').value||800,body:$('vBody').value,lift:$('vLift').value,palletJack:$('vPalletJack').value,pallets:$('vPallets').value};localStorage.setItem('portes3500vehicle',JSON.stringify(vehicle));$('vehicleSaved').textContent='Vehículo guardado. Se actualizará la compatibilidad de las ofertas.';render()};
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id==='page-'+b.dataset.page))});
-$('query').oninput=render;$('typeFilter').onchange=render;$('showAll').onclick=()=>{favourites.clear();watching.clear();persist()};
-$('exportData').onclick=()=>{const blob=new Blob([JSON.stringify({offers:data,favourites:[...favourites],watching:[...watching],clients},null,2)],{type:'application/json'});download(blob,'portes3500-datos.json')};
-function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();URL.revokeObjectURL(a.href)}
-$('importFile').onchange=async e=>{
- const file=e.target.files[0];if(!file)return;
- try{
-  const obj=JSON.parse(await file.text());
-  const arr=Array.isArray(obj)?obj:obj.offers;
-  if(!Array.isArray(arr))throw Error('Formato inválido: se esperaba un array de ofertas o {offers:[...]}');
-  const normalize=v=>String(v??'').trim().toLocaleLowerCase('es');
-  const key=x=>[x.company,x.origin,x.destination,x.url].map(normalize).join('|');
-  let added=0,updated=0,skipped=0;
-  const idMap=new Map();
-  arr.forEach(raw=>{
-   if(!raw||!raw.company||!raw.origin||!raw.destination){skipped++;return;}
-   const incoming={...raw};
-   const incomingId=incoming.id?String(incoming.id):'';
-   const match=data.find(existing=>key(existing)===key(incoming));
-   if(match){
-    const keepId=match.id;
-    Object.assign(match,incoming,{id:keepId,kind:incoming.kind==='regular'?'regular':'single',status:incoming.status||match.status||'Por revisar'});
-    if(incomingId)idMap.set(incomingId,keepId);
-    updated++;
-   }else{
-    const newId=incomingId&&!data.some(existing=>String(existing.id)===incomingId)?incomingId:crypto.randomUUID();
-    data.unshift({...incoming,id:newId,kind:incoming.kind==='regular'?'regular':'single',status:incoming.status||'Por revisar'});
-    if(incomingId)idMap.set(incomingId,newId);
-    added++;
-   }
-  });
-  if(obj&&!Array.isArray(obj)){
-   if(Array.isArray(obj.favourites))obj.favourites.forEach(id=>{const mapped=idMap.get(String(id));if(mapped)favourites.add(mapped)});
-   if(Array.isArray(obj.watching))obj.watching.forEach(id=>{const mapped=idMap.get(String(id));if(mapped)watching.add(mapped)});
-  }
-  persist();
-  alert(`Importación terminada. Nuevas: ${added}. Actualizadas: ${updated}. Omitidas por datos incompletos: ${skipped}. No se han borrado ofertas existentes.`);
- }catch(err){alert('No se pudo importar: '+err.message)}
- e.target.value='';
-};
-$('clearData').onclick=()=>{if(confirm('¿Borrar todas las ofertas, favoritas y seguimientos de este dispositivo?')){data=[];favourites.clear();watching.clear();persist()}};
+$('query').oninput=render;$('typeFilter').onchange=render;
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('exportData').onclick=()=>download(new Blob([JSON.stringify({offers:data,favourites:[...favourites],watching:[...watching],clients,vehicle},null,2)],{type:'application/json'}),'portes3500-copia-seguridad.json');
+$('exportClients').onclick=()=>download(new Blob([JSON.stringify({clients},null,2)],{type:'application/json'}),'portes3500-posibles-clientes.json');
+$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());if(Array.isArray(obj)){data=obj}else{if(Array.isArray(obj.offers))data=obj.offers;if(Array.isArray(obj.clients))clients=obj.clients;if(Array.isArray(obj.favourites))favourites=new Set(obj.favourites);if(Array.isArray(obj.watching))watching=new Set(obj.watching);if(obj.vehicle)vehicle=obj.vehicle}persist();localStorage.setItem('portes3500vehicle',JSON.stringify(vehicle));loadVehicle();alert('Copia importada. Se han conservado los datos cargados en el archivo.')}catch(err){alert('No se pudo importar el archivo: '+err.message)}e.target.value=''};
+$('clearOffers').onclick=()=>{if(confirm('¿Borrar todas las ofertas? Los clientes no se borrarán.')){data=[];favourites.clear();watching.clear();persist()}};
+loadVehicle();render();calculate();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-render();renderClients();calculate();
-</script>
-</body></html>
+</script></body></html>
