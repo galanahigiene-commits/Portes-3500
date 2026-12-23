@@ -1,6 +1,6 @@
 JavaScript
 
-const CACHE = 'portes3500-v3';
+const CACHE = 'portes3500-v4';
 
 const FILES = [
   './',
