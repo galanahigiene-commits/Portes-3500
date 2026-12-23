@@ -10,7 +10,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
 header{background:#12243a;color:white;padding:16px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #0002}header h1{font-size:21px;margin:0}header p{margin:4px 0 0;color:#c5d3e2;font-size:12px}
 main{max-width:850px;margin:auto;padding:14px 12px 90px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.stat,.card,.offer,.prospect{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;margin:9px 0}.stat small,.muted,.note{color:var(--muted)}.stat strong{display:block;font-size:21px;margin-top:3px}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,1fr);padding-bottom:env(safe-area-inset-bottom)}nav button{border:0;background:white;color:var(--muted);padding:10px 2px;font-size:11px}nav button.active{color:var(--blue);font-weight:700}nav span{display:block;font-size:18px;margin-bottom:2px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}nav button{border:0;background:white;color:var(--muted);padding:10px 2px;font-size:11px}nav button.active{color:var(--blue);font-weight:700}nav span{display:block;font-size:18px;margin-bottom:2px}
 .page{display:none}.page.active{display:block}button,.button{border:0;border-radius:10px;padding:10px 12px;background:var(--blue);color:white;font-weight:650;font-size:13px;cursor:pointer;text-decoration:none;display:inline-block}button.secondary{background:#e8eef5;color:var(--blue)}button.danger{background:#fae9e9;color:var(--red)}
 input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);font:inherit}label{display:block;color:var(--muted);font-size:12px;margin:8px 0 5px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.filters{display:grid;grid-template-columns:1fr 130px;gap:8px;margin:12px 0}.note{font-size:12px;line-height:1.45}.badge,.tag{font-size:11px;border-radius:20px;padding:4px 8px;background:#edf2f7;color:#40566e;white-space:nowrap}.ok{background:#e6f5ed;color:var(--green)}.warn{background:#fff3d8;color:var(--amber)}.bad{background:#fae9e9;color:var(--red)}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.price{font-size:18px;font-weight:750}.empty{text-align:center;padding:24px;color:var(--muted)}.result{background:#eaf3fa;border-radius:12px;padding:13px;margin-top:12px}.big{font-size:25px;font-weight:800}.route{padding:12px 0;border-bottom:1px solid var(--line)}
 dialog{border:0;border-radius:16px;padding:18px;width:min(94vw,600px);max-height:92vh;overflow:auto;box-shadow:0 15px 50px #0004}dialog::backdrop{background:#10203088}.form-actions{display:flex;gap:8px;margin-top:15px}.form-actions>*{flex:1}
@@ -24,9 +24,9 @@ dialog{border:0;border-radius:16px;padding:18px;width:min(94vw,600px);max-height
 <section id="page-offers" class="page active">
  <div class="row"><h2>Ofertas</h2><button id="newOffer">＋ Añadir</button></div>
  <div class="filters"><input id="query" placeholder="Empresa, origen o destino"><select id="typeFilter"><option value="all">Todas</option><option value="regular">Regulares</option><option value="single">Puntuales</option></select></div>
- <p class="note">Una oportunidad no es una carga confirmada. Comprueba siempre peso real, medidas, palets, tarifa, horario y pago antes de aceptar.</p>
+ <p class="note">Una oportunidad no es una carga confirmada. Comprueba siempre peso real, medidas, palets, tarifa, horario y pago antes de aceptar. Puedes importar archivos CSV de cargas o copias JSON.</p>
  <div id="offers"></div>
- <div class="card"><b>Copias de seguridad</b><p class="note">Exporta ofertas, clientes y configuración antes de actualizar o cambiar de dispositivo.</p><input id="importFile" type="file" accept=".json,application/json"><div class="actions"><button class="secondary" id="exportData">Exportar todos los datos</button><button class="secondary" id="clearOffers">Borrar ofertas</button></div></div>
+ <div class="card"><b>Copias de seguridad</b><p class="note">Exporta ofertas, clientes y configuración antes de actualizar o cambiar de dispositivo.</p><label for="importFile">Importar cargas CSV o copia JSON</label><input id="importFile" type="file" accept=".csv,.json,text/csv,application/json"><div class="actions"><button class="secondary" id="exportData">Exportar todos los datos</button><button class="secondary" id="clearOffers">Borrar ofertas</button></div></div>
 </section>
 
 <section id="page-routes" class="page"><h2>Rutas y retornos</h2><div class="card"><b>Base operativa</b><p>Igualada, Barcelona, Cataluña</p><p class="note">Revisa kilómetros de ida, retorno vacío, peajes y tiempo de espera.</p></div><div id="routes"></div></section>
@@ -55,15 +55,10 @@ dialog{border:0;border-radius:16px;padding:18px;width:min(94vw,600px);max-height
  <h3>Reglas de compatibilidad</h3><div class="card note">• Compatible: los requisitos conocidos encajan y el peso no supera 800 kg.<br>• Por verificar: falta peso, dimensiones, número de palets o algún requisito.<br>• No compatible: peso superior a 800 kg o exige un equipamiento que no tienes.<br><br>La clasificación es orientativa; verifica siempre distribución de pesos, volumen, medidas y límites por eje.</div>
 </section>
 </main>
-
 <nav>
-<button class="active" data-page="offers"><span>📦</span>Ofertas</button>
-<button data-page="routes"><span>🗺️</span>Rutas</button>
-<button data-page="calc"><span>🧮</span>Rentabilidad</button>
-<button data-page="saved"><span>☆</span>Seguimiento</button>
-<button data-page="clients"><span>🏢</span>Clientes</button>
-<button data-page="vehicle"><span>🚚</span>Mi vehículo</button>
+<button class="active" data-page="offers"><span>📦</span>Ofertas</button><button data-page="routes"><span>🗺️</span>Rutas</button><button data-page="calc"><span>🧮</span>Rentabilidad</button><button data-page="saved"><span>☆</span>Seguimiento</button><button data-page="clients"><span>🏢</span>Clientes</button>
 </nav>
+
 <dialog id="offerDialog"><form id="offerForm"><h3 id="dialogTitle">Nueva oportunidad</h3><input type="hidden" id="editId">
 <div class="grid"><div><label>Empresa / fuente</label><input id="company" required></div><div><label>Tipo</label><select id="kind"><option value="single">Puntual</option><option value="regular">Colaboración regular</option></select></div><div><label>Origen</label><input id="origin" required></div><div><label>Destino</label><input id="destination" required></div><div><label>Precio (€)</label><input id="offerPrice" type="number" min="0" step=".01"></div><div><label>Km totales</label><input id="offerKm" type="number" min="0"></div><div><label>Palets</label><input id="pallets" type="number" min="0"></div><div><label>Peso total (kg)</label><input id="weight" type="number" min="0"></div><div><label>Fecha / referencia</label><input id="date"></div><div><label>Estado</label><select id="status"><option>Por revisar</option><option>Interesante</option><option>Contactar</option><option>Confirmada</option><option>Descartada</option></select></div></div>
 <label>Requiere plataforma</label><select id="needsLift"><option value="unknown">No se sabe</option><option value="yes">Sí</option><option value="no">No</option></select><label>Requiere transpaleta</label><select id="needsJack"><option value="unknown">No se sabe</option><option value="yes">Sí</option><option value="no">No</option></select><label>Enlace</label><input id="url" type="url" placeholder="https://..."><label>Notas</label><input id="notes" placeholder="Mercancía, medidas, horarios, pago, esperas…">
@@ -121,7 +116,40 @@ $('query').oninput=render;$('typeFilter').onchange=render;
 function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 $('exportData').onclick=()=>download(new Blob([JSON.stringify({offers:data,favourites:[...favourites],watching:[...watching],clients,vehicle},null,2)],{type:'application/json'}),'portes3500-copia-seguridad.json');
 $('exportClients').onclick=()=>download(new Blob([JSON.stringify({clients},null,2)],{type:'application/json'}),'portes3500-posibles-clientes.json');
-$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const obj=JSON.parse(await file.text());if(Array.isArray(obj)){data=obj}else{if(Array.isArray(obj.offers))data=obj.offers;if(Array.isArray(obj.clients))clients=obj.clients;if(Array.isArray(obj.favourites))favourites=new Set(obj.favourites);if(Array.isArray(obj.watching))watching=new Set(obj.watching);if(obj.vehicle)vehicle=obj.vehicle}persist();localStorage.setItem('portes3500vehicle',JSON.stringify(vehicle));loadVehicle();alert('Copia importada. Se han conservado los datos cargados en el archivo.')}catch(err){alert('No se pudo importar el archivo: '+err.message)}e.target.value=''};
+function parseCSV(text){
+ const first=(text.split(/\r?\n/,1)[0]||''),delimiter=(first.split(';').length>first.split(',').length)?';':',';
+ const rows=[];let row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){const ch=text[i],next=text[i+1];if(ch==='"'&&quoted&&next==='"'){cell+='"';i++}else if(ch==='"'){quoted=!quoted}else if(ch===delimiter&&!quoted){row.push(cell);cell=''}else if((ch==='\n'||ch==='\r')&&!quoted){if(ch==='\r'&&next==='\n')i++;row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell=''}else cell+=ch}
+ row.push(cell);if(row.some(v=>v.trim()))rows.push(row);if(!rows.length)return [];
+ const headers=rows.shift().map(h=>h.replace(/^\uFEFF/,'').trim().toLowerCase());
+ return rows.map(values=>Object.fromEntries(headers.map((h,i)=>[h,(values[i]||'').trim()])));
+}
+function csvNum(v){if(v==null||v==='')return 0;const n=Number(String(v).replace(/\./g,'').replace(',','.'));return Number.isFinite(n)?n:0}
+function importCSV(text){
+ const rows=parseCSV(text);let added=0,skipped=0,tooHeavy=0;
+ for(const r of rows){
+  const get=(...keys)=>{for(const k of keys){if(r[k]!=null&&r[k]!=='')return r[k]}return ''};
+  const company=get('empresa_cargador','empresa','company','empresa / fuente');
+  const origin=get('origen','origin'),destination=get('destino','destination');
+  const type=get('tipo_registro','tipo','record_type').toLowerCase();
+  if(type.includes('cliente')||type.includes('colabor')){
+   if(!company){skipped++;continue}
+   const id='client-'+crypto.randomUUID();clients.unshift({id,company,origin:get('zona','localidad','origen','origin'),destination:get('destino','destination'),kind:'regular',price:csvNum(get('precio_eur','precio','price')),status:'Por verificar',date:'',phone:get('contacto','telefono','phone'),email:'',person:'',url:get('url_fuente','url','enlace'),notes:[get('observaciones','notes'),get('estado_verificacion','estado')].filter(Boolean).join(' · ')});added++;continue;
+  }
+  if(!company||!origin||!destination){skipped++;continue}
+  const weight=csvNum(get('peso_kg','peso','weight'));
+  if(weight>Number(vehicle.payload||800)){tooHeavy++;continue}
+  const verification=get('estado_verificacion','estado');
+  data.unshift({id:crypto.randomUUID(),company,kind:get('tipo','kind').toLowerCase().includes('regular')?'regular':'single',origin,destination,price:csvNum(get('precio_eur','precio','price')),km:csvNum(get('km','kilometros')),pallets:csvNum(get('palets','pallets')),weight,date:get('fecha_publicacion','fecha_informe','fecha','date'),status:'Por revisar',needsLift:'unknown',needsJack:'unknown',url:get('url_fuente','url','enlace'),notes:[verification,get('observaciones','notes')].filter(Boolean).join(' · ')});added++;
+ }
+ return {added,skipped,tooHeavy};
+}
+$('importFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{
+ const content=await file.text();let message='';
+ if(file.name.toLowerCase().endsWith('.csv')){const result=importCSV(content);message=`Importación terminada.\nRegistros añadidos: ${result.added}\nFilas omitidas por falta de datos: ${result.skipped}\nCargas rechazadas por superar ${vehicle.payload||800} kg: ${result.tooHeavy}.\n\nLos datos anteriores se han conservado.`}
+ else{const obj=JSON.parse(content);if(Array.isArray(obj)){data=[...obj,...data]}else{if(Array.isArray(obj.offers))data=[...obj.offers,...data];if(Array.isArray(obj.clients))clients=[...obj.clients,...clients];if(Array.isArray(obj.favourites))favourites=new Set([...favourites,...obj.favourites]);if(Array.isArray(obj.watching))watching=new Set([...watching,...obj.watching]);if(obj.vehicle)vehicle=obj.vehicle}message='Copia JSON importada. Los registros anteriores se han conservado y los nuevos se han añadido.'}
+ persist();localStorage.setItem('portes3500vehicle',JSON.stringify(vehicle));loadVehicle();alert(message)
+ }catch(err){alert('No se pudo importar el archivo: '+err.message)}e.target.value=''};
 $('clearOffers').onclick=()=>{if(confirm('¿Borrar todas las ofertas? Los clientes no se borrarán.')){data=[];favourites.clear();watching.clear();persist()}};
 loadVehicle();render();calculate();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
