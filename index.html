@@ -55,10 +55,15 @@ dialog{border:0;border-radius:16px;padding:18px;width:min(94vw,600px);max-height
  <h3>Reglas de compatibilidad</h3><div class="card note">• Compatible: los requisitos conocidos encajan y el peso no supera 800 kg.<br>• Por verificar: falta peso, dimensiones, número de palets o algún requisito.<br>• No compatible: peso superior a 800 kg o exige un equipamiento que no tienes.<br><br>La clasificación es orientativa; verifica siempre distribución de pesos, volumen, medidas y límites por eje.</div>
 </section>
 </main>
-<nav>
-<button class="active" data-page="offers"><span>📦</span>Ofertas</button><button data-page="routes"><span>🗺️</span>Rutas</button><button data-page="calc"><span>🧮</span>Rentabilidad</button><button data-page="saved"><span>☆</span>Seguimiento</button><button data-page="clients"><span>🏢</span>Clientes</button>
-</nav>
 
+<nav>
+<button class="active" data-page="offers"><span>📦</span>Ofertas</button>
+<button data-page="routes"><span>🗺️</span>Rutas</button>
+<button data-page="calc"><span>🧮</span>Rentabilidad</button>
+<button data-page="saved"><span>☆</span>Seguimiento</button>
+<button data-page="clients"><span>🏢</span>Clientes</button>
+<button data-page="vehicle"><span>🚚</span>Mi vehículo</button>
+</nav>
 <dialog id="offerDialog"><form id="offerForm"><h3 id="dialogTitle">Nueva oportunidad</h3><input type="hidden" id="editId">
 <div class="grid"><div><label>Empresa / fuente</label><input id="company" required></div><div><label>Tipo</label><select id="kind"><option value="single">Puntual</option><option value="regular">Colaboración regular</option></select></div><div><label>Origen</label><input id="origin" required></div><div><label>Destino</label><input id="destination" required></div><div><label>Precio (€)</label><input id="offerPrice" type="number" min="0" step=".01"></div><div><label>Km totales</label><input id="offerKm" type="number" min="0"></div><div><label>Palets</label><input id="pallets" type="number" min="0"></div><div><label>Peso total (kg)</label><input id="weight" type="number" min="0"></div><div><label>Fecha / referencia</label><input id="date"></div><div><label>Estado</label><select id="status"><option>Por revisar</option><option>Interesante</option><option>Contactar</option><option>Confirmada</option><option>Descartada</option></select></div></div>
 <label>Requiere plataforma</label><select id="needsLift"><option value="unknown">No se sabe</option><option value="yes">Sí</option><option value="no">No</option></select><label>Requiere transpaleta</label><select id="needsJack"><option value="unknown">No se sabe</option><option value="yes">Sí</option><option value="no">No</option></select><label>Enlace</label><input id="url" type="url" placeholder="https://..."><label>Notas</label><input id="notes" placeholder="Mercancía, medidas, horarios, pago, esperas…">
